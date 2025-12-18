@@ -1,0 +1,62 @@
+{
+  "name": "jh-doctor",
+  "displayName": "Identity Doctor",
+  "description": "개발 환경의 계정/인증 불일치 문제를 진단하고 해결하는 VS Code 확장",
+  "version": "0.1.0",
+  "publisher": "jh-doctor-dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jh-doctor/jh-doctor"
+  },
+  "keywords": [
+    "git",
+    "vercel",
+    "identity",
+    "deployment",
+    "diagnosis",
+    "authentication"
+  ],
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jh-doctor.diagnose",
+        "title": "Identity Doctor: Run Diagnosis",
+        "category": "Identity Doctor"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.107.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.48.1",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "ts-loader": "^9.5.4",
+    "webpack": "^5.103.0",
+    "webpack-cli": "^6.0.1",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
